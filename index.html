@@ -29,12 +29,10 @@ a{color:inherit;text-decoration:none}
 .rv{opacity:0;transform:translateY(30px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)}
 .rv.up{transform:translateY(-30px)}
 .rv.in{opacity:1;transform:none;filter:none}
-.tile.bl{opacity:0;transform:translateY(80px) scale(.92) rotate(var(--rot,0deg));filter:blur(12px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter .8s ease,border-color .35s}
-.tile.bl.up{transform:translateY(-80px) scale(.92) rotate(calc(var(--rot,0deg) * -1))}
-.tile.bl.in{opacity:1;filter:none;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition-delay:calc(var(--i,0) * 110ms)}
+.tile.bl{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.tile.bl.in{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 80ms)}
 #services .row.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s,padding .45s cubic-bezier(.2,.7,.2,1)}
 .xc.rv{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s,border-color .3s,background .3s}
-.tile.bl.in.mv{transition:transform .1s linear,border-color .35s;transition-delay:0s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -121,37 +119,48 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <style>
-.rp h2{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:22px}
-.grid{display:grid;gap:16px}
-.grid.on{display:grid}
-.g-short{grid-template-columns:repeat(4,minmax(0,1fr))}
-.g-long,.g-mo{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tile{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);aspect-ratio:16/9;transition:transform .35s,border-color .35s}
+.rp{background:linear-gradient(180deg,transparent,#070708 160px,#070708 calc(100% - 160px),transparent)}
+.rp h2{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:26px}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;margin:0 auto 34px;padding:5px;border-radius:999px;background:#111113;border:1px solid rgba(255,255,255,.09)}
+.tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:#fff;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tabs[data-on="long"]::before{transform:translateX(100%)}
+.tabs button{position:relative;min-height:44px;padding:0 26px;border:0;border-radius:999px;background:none;color:#8f8f97;font:600 14px Inter,sans-serif;cursor:pointer;transition:color .3s}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected="true"]{color:#0a0a0c}
+.tabs button:focus-visible,.tile:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.grid{display:grid;gap:18px;justify-content:center}
+.grid[hidden]{display:none}
+.g-short{grid-template-columns:repeat(3,minmax(0,270px))}
+.g-long{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;display:block;border-radius:14px;overflow:hidden;background:#111113;aspect-ratio:16/9;cursor:pointer}
 .g-short .tile{aspect-ratio:9/16}
-.tile:hover{border-color:rgba(255,255,255,.25)}
-.tile.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.tile.yt:hover img{transform:scale(1.05)}
-.tile .pb{position:absolute;left:50%;top:50%;z-index:2;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.tile.yt:hover .pb{transform:scale(1.12)}
+.tile::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;border:1px solid rgba(255,255,255,.12);pointer-events:none;transition:border-color .3s}
+.tile:hover::after{border-color:rgba(255,255,255,.28)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.03)}
+.tile .pb{position:absolute;left:50%;top:50%;z-index:2;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(120,120,124,.42);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.tile:hover .pb{transform:scale(1.08);background:rgba(150,150,154,.55)}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
-.tile.playing .pb,.tile.playing b,.tile.playing em,.tile.playing::after{display:none}
-.tile.yt{cursor:pointer}
-.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
-.tile b{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font:500 15px/1.3 "Inter Tight",sans-serif}
-.tile em{position:absolute;top:12px;right:12px;z-index:1;font-style:normal;font-size:11.5px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);color:#e2e2e8}
+.tile.playing .pb{display:none}
 .note{margin-top:22px;color:var(--mute);font-size:13px;text-align:center}
-@media(max-width:760px){.g-short{grid-template-columns:repeat(2,minmax(0,1fr))}.g-long,.g-mo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid{gap:12px}.g-short{grid-template-columns:repeat(2,minmax(0,1fr))}.g-short .tile:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.g-long{grid-template-columns:minmax(0,1fr)}.tile .pb{width:46px;height:46px;margin:-23px 0 0 -23px}}
 </style>
 <section class="sec rp" id="projects">
   <div class="wrap">
     <h2 class="rv">Recent projects</h2>
-    <h3 class="pg rv">Short-form</h3>
-    <div class="grid g-short on">
-      <div class="tile yt" role="button" tabindex="0" data-href="https://youtube.com/shorts/rwMK61uTHOc" data-yt="rwMK61uTHOc" style="background:radial-gradient(circle at 30% 20%,#2aa39a,#0b3b3c 45%,#030607)"><img data-id="rwMK61uTHOc" alt=""><span class="pb"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#0a0a0c"/></svg></span><em>Shorts</em><b>01 — AI economy</b></div><div class="tile yt" role="button" tabindex="0" data-href="https://youtube.com/shorts/w6Atxri1C84" data-yt="w6Atxri1C84" style="background:radial-gradient(circle at 70% 30%,#7b6fd6,#2a1f5c 45%,#07060f)"><img data-id="w6Atxri1C84" alt=""><span class="pb"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#0a0a0c"/></svg></span><em>Shorts</em><b>02 — Short-form edit</b></div><a class="tile" href="" data-video style="background:radial-gradient(circle at 30% 70%,#ff6b6b,#5a0f22 45%,#0a0306)"><em>In the edit</em><b>03 — Coming soon</b></a><div class="tile yt" role="button" tabindex="0" data-href="https://youtube.com/shorts/9R1ct8K_YUg" data-yt="9R1ct8K_YUg" style="background:radial-gradient(circle at 60% 25%,#c6f08a,#2c5c3f 45%,#050c08)"><img data-id="9R1ct8K_YUg" alt=""><span class="pb"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#0a0a0c"/></svg></span><em>Shorts</em><b>04 — VM style</b></div>
+    <div class="tabs rv" id="tabs" role="tablist" aria-label="Project type" data-on="short">
+      <button type="button" role="tab" id="t-short" aria-controls="p-short" aria-selected="true">Short Form</button>
+      <button type="button" role="tab" id="t-long" aria-controls="p-long" aria-selected="false" tabindex="-1">Long Form</button>
     </div>
-    <h3 class="pg rv">Long-form</h3>
-    <div class="grid g-long on">
-      <div class="tile yt" role="button" tabindex="0" data-href="https://youtu.be/4heZOMsGv4g" data-yt="4heZOMsGv4g" style="background:linear-gradient(120deg,#060303,#5a1a08 40%,#ff5a1f 70%,#ffc59a)"><img data-id="4heZOMsGv4g" alt=""><span class="pb"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#0a0a0c"/></svg></span><em>YouTube</em><b>01 — MMH style</b></div><div class="tile yt" role="button" tabindex="0" data-href="https://youtu.be/V4MMfaXljsw" data-yt="V4MMfaXljsw" style="background:linear-gradient(120deg,#03060a,#0d2a44 40%,#3d6f8f 75%,#a7c7d9)"><img data-id="V4MMfaXljsw" alt=""><span class="pb"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#0a0a0c"/></svg></span><em>YouTube</em><b>02 — Claude SaaS</b></div><a class="tile" href="" data-video style="background:linear-gradient(120deg,#07060f,#2a1f5c 40%,#7b6fd6 75%,#d9a3c9)"><em>In the edit</em><b>03 — Coming soon</b></a><a class="tile" href="" data-video style="background:linear-gradient(120deg,#050c08,#16382a 40%,#3d8f6a 75%,#c6f08a)"><em>In the edit</em><b>04 — Coming soon</b></a>
+    <!-- Add a video: copy a card and change both YouTube ids -->
+    <div class="grid g-short" id="p-short" role="tabpanel" aria-labelledby="t-short">
+      <div class="tile yt" role="button" tabindex="0" data-yt="rwMK61uTHOc" aria-label="Play AI economy"><img data-id="rwMK61uTHOc" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
+      <div class="tile yt" role="button" tabindex="0" data-yt="w6Atxri1C84" aria-label="Play Short-form edit"><img data-id="w6Atxri1C84" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
+      <div class="tile yt" role="button" tabindex="0" data-yt="9R1ct8K_YUg" aria-label="Play VM style"><img data-id="9R1ct8K_YUg" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
+    </div>
+    <div class="grid g-long" id="p-long" role="tabpanel" aria-labelledby="t-long" hidden>
+      <div class="tile yt" role="button" tabindex="0" data-yt="4heZOMsGv4g" aria-label="Play MMH style"><img data-id="4heZOMsGv4g" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
+      <div class="tile yt" role="button" tabindex="0" data-yt="V4MMfaXljsw" aria-label="Play Claude SaaS"><img data-id="V4MMfaXljsw" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
     </div>
     <h3 class="pg rv">Motion graphics</h3>
   </div>
@@ -164,7 +173,6 @@ a{color:inherit;text-decoration:none}
 .rp{overflow:hidden}
 .pg{display:flex;align-items:center;gap:12px;margin:46px 0 18px;font-size:clamp(22px,2.8vw,28px);font-weight:500}
 .pg::after{content:"";flex:1;height:1px;background:var(--line)}
-.rp h2+.pg{margin-top:10px}
 .mg h2{text-align:center;font-size:clamp(30px,4.4vw,46px);margin-bottom:10px}
 .mg h2 span{color:#8d8d97}
 .mg .sub2{text-align:center;color:var(--mute);margin:0 0 34px;font-size:15px}
@@ -319,7 +327,7 @@ footer a:hover{color:#fff}
 .cur-r{position:fixed;left:0;top:0;z-index:100;pointer-events:none;opacity:0;width:14px;height:14px;margin:-7px 0 0 -7px;display:grid;place-items:center;mix-blend-mode:difference;transform:translate3d(-99px,-99px,0);transition:width .45s cubic-bezier(.2,.8,.2,1),height .45s cubic-bezier(.2,.8,.2,1),margin .45s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .cur-r .blob{position:absolute;inset:0;border-radius:999px;background:#fff;transition:background .35s,border-color .35s,border-radius .45s,box-shadow .35s;border:1.5px solid transparent}
 html.cc,html.cc *{cursor:none!important}
-.ripple{position:fixed;z-index:99;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--lime);pointer-events:none;animation:rp .6s ease-out forwards}
+.ripple{position:fixed;z-index:99;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);pointer-events:none;animation:rp .6s ease-out forwards}
 @keyframes rp{to{transform:scale(6);opacity:0}}
 .peek{position:fixed;left:0;top:0;z-index:30;width:210px;height:130px;margin:-65px 0 0 -105px;pointer-events:none;transform:translate3d(-999px,-999px,0)}
 .peek i{position:absolute;inset:0;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transform:scale(0);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .4s;display:grid;place-items:center}
@@ -344,12 +352,6 @@ html.cc,html.cc *{cursor:none!important}
   document.getElementById('mailBtn').href = 'mailto:' + EMAIL;
   document.getElementById('mailTx').textContent = EMAIL;
   if (PHOTO) for (const p of document.querySelectorAll('[data-photo]')) { p.textContent = ''; const im = new Image(); im.src = PHOTO; im.alt = 'Souvik Bose'; p.appendChild(im); }
-
-  // Video links: paste a URL into href="" on any card or tile; empty ones stay as "coming soon"
-  for (const a of document.querySelectorAll('[data-video]')) {
-    if (!a.getAttribute('href')) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); if (a.classList.contains('pill')) { a.textContent = 'Coming soon'; a.classList.add('off'); } }
-    else { a.target = '_blank'; a.rel = 'noopener'; const em = a.querySelector('em'); if (em) em.textContent = 'Watch'; }
-  }
 
   // Editing toolkit (icons live in the icons/ folder)
   const TOOLS = [['aftereffects','After Effects'],['premiere','Premiere Pro'],['photoshop','Photoshop'],['illustrator','Illustrator'],['figma','Figma'],['canva','Canva'],['claude','Claude'],['chatgpt','ChatGPT'],['gemini','Gemini'],['higgsfield','Higgsfield'],['midjourney','Midjourney'],['kling','Kling AI']];
@@ -380,17 +382,34 @@ html.cc,html.cc *{cursor:none!important}
       img.addEventListener('error', next);
       next();
     });
+    const stop = () => document.querySelectorAll('.tile.playing').forEach(t => { t.querySelector('iframe').remove(); t.classList.remove('playing'); });
     const play = t => {
       if (t.classList.contains('playing')) return;
+      stop();
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
       f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.title = t.querySelector('b').textContent;
+      f.title = t.getAttribute('aria-label').replace('Play ', '');
       t.append(f); t.classList.add('playing');
     };
     document.querySelectorAll('.tile.yt').forEach(t => {
       t.addEventListener('click', () => play(t));
       t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(t); } });
+    });
+  }
+
+  // Short Form / Long Form switch
+  {
+    const tabs = document.getElementById('tabs'), btns = [...tabs.querySelectorAll('button')];
+    const show = b => {
+      if (b.getAttribute('aria-selected') === 'true') return;
+      document.querySelectorAll('.tile.playing').forEach(t => { t.querySelector('iframe').remove(); t.classList.remove('playing'); });
+      tabs.dataset.on = b.id.slice(2);
+      btns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => show(b));
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const o = btns[1 - i]; o.focus(); show(o); } });
     });
   }
 
@@ -400,7 +419,7 @@ html.cc,html.cc *{cursor:none!important}
   links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('o'); bg.setAttribute('aria-expanded', false); } });
 
   // Blur reveal on scroll — replays when scrolling down and back up
-  document.querySelectorAll('.grid').forEach(g => g.querySelectorAll('.tile').forEach((t, i) => { t.classList.add('bl'); t.style.setProperty('--i', i); t.style.setProperty('--rot', (i % 2 ? 2.5 : -2.5) + 'deg'); }));
+  document.querySelectorAll('.grid').forEach(g => g.querySelectorAll('.tile').forEach((t, i) => { t.classList.add('bl'); t.style.setProperty('--i', i); }));
   document.querySelectorAll('.xl .xc, #services .row').forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 90 + 'ms'; });
   const els = document.querySelectorAll('.rv, .bl');
   if ('IntersectionObserver' in window) {
@@ -496,8 +515,7 @@ html.cc,html.cc *{cursor:none!important}
         el.addEventListener('pointerleave', () => { el.style.transform = ''; });
       });
 
-      // 3D tilt with a light glare on project tiles and the About card
-      document.querySelectorAll('.tile').forEach(t => t.classList.add('tilt'));
+      // 3D tilt on the About card
       document.querySelectorAll('.tilt').forEach(el => {
         const k = +(el.dataset.t || 12);
         el.addEventListener('pointermove', e => {
