@@ -351,15 +351,18 @@ html.cc,html.cc *{cursor:none!important}
   // Motion graphics clips (files in mg/); each row is drawn twice for a seamless loop
   const MG1 = [['13_anatomy_horse', 'Anatomy explainer'], ['02_linechart_bitcoin', 'Line chart'], ['10_callouts_ebike', 'Product callouts'], ['07_profilecard_ui', 'UI animation'], ['17_alisa_anton', 'City skyline']];
   const MG2 = [['12_flow_coffee', 'Process flow'], ['03_barchart_netflix', 'Bar chart'], ['15_regionmap_tuscany', 'Region map'], ['11_productmenu_plants', 'Product menu'], ['16_mapflight_balloons', 'Map flight'], ['06_cell_pollen', 'Science explainer']];
-  const clip = h => ([f, n]) => `<div class="fr w"${h ? ' aria-hidden="true"' : ''}><video src="mg/${f}.mp4" poster="mg/${f}.jpg" muted loop playsinline autoplay preload="auto" aria-label="${n}"></video><span class="cap">${n}</span></div>`;
+  const clip = h => ([f, n]) => `<div class="fr w"${h ? ' aria-hidden="true"' : ''}><video src="mg/${f}.mp4" poster="mg/${f}.jpg" muted loop playsinline preload="none" aria-label="${n}"></video><span class="cap">${n}</span></div>`;
   const fill = (list, copies) => Array.from({ length: copies }, (_, i) => list.map(clip(i > 0)).join('')).join('');
   document.getElementById('mg1').innerHTML = fill(MG1, 4);
   document.getElementById('mg2').innerHTML = fill(MG2, 2);
-  // play clips only while the rows are on screen
+  // each clip loads and plays only while it is on screen, so the page stays light
   {
+    const play = v => { const p = v.play(); if (p) p.catch(() => {}); };
     const vids = document.querySelectorAll('.mrow video');
-    const playAll = on => vids.forEach(v => { if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(es => playAll(es.some(e => e.isIntersecting)), { rootMargin: '200px 0px' }).observe(document.getElementById('mg1').parentElement.parentElement);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play(e.target) : e.target.pause()));
+      vids.forEach(v => io.observe(v));
+    } else vids.forEach(play);
   }
 
   // YouTube Shorts: thumbnails (tries several sizes) and inline player inside the tile
