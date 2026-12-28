@@ -324,16 +324,11 @@ footer a:hover{color:#fff}
 html.cc,html.cc *{cursor:none!important}
 .ripple{position:fixed;z-index:99;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);pointer-events:none;animation:rp .6s ease-out forwards}
 @keyframes rp{to{transform:scale(6);opacity:0}}
-.peek{position:fixed;left:0;top:0;z-index:30;width:210px;height:130px;margin:-65px 0 0 -105px;pointer-events:none;transform:translate3d(-999px,-999px,0)}
-.peek i{position:absolute;inset:0;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);transform:scale(0);transition:transform .45s cubic-bezier(.2,.7,.2,1),background .4s;display:grid;place-items:center}
-.peek.on i{transform:scale(1)}
-.peek b{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
 .toast{position:fixed;left:50%;bottom:28px;z-index:80;padding:11px 18px;border-radius:999px;background:#f3f3f5;color:#0a0a0c;font:600 13.5px Inter,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translate(-50%,140%);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
 </style>
 <div class="prog" id="prog"></div>
 <div class="spot" id="spot"></div>
-<div class="peek" id="peek"><i><b><svg width="14" height="14" viewBox="0 0 10 10"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="#111"/></svg></b></i></div>
 <div class="cur" id="cur"></div>
 <div class="cur-r" id="curR"><i class="blob" id="blob"></i></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -462,12 +457,12 @@ html.cc,html.cc *{cursor:none!important}
   if (fine) {
     document.documentElement.classList.add('cc');
     const dot = document.getElementById('cur'), ring = document.getElementById('curR'), lab = ring.querySelector('.lbl em');
-    const spot = document.getElementById('spot'), peek = document.getElementById('peek'), avatar = document.querySelector('.av .ph');
-    let mx = -200, my = -200, rx = mx, ry = my, sx = mx, sy = my, px = mx, py = my, sc = 1, down = false, seen = false, peekOn = false;
+    const spot = document.getElementById('spot'), avatar = document.querySelector('.av .ph');
+    let mx = -200, my = -200, rx = mx, ry = my, sx = mx, sy = my, sc = 1, down = false, seen = false;
 
     addEventListener('pointermove', e => {
       mx = e.clientX; my = e.clientY;
-      if (!seen) { rx = sx = px = mx; ry = sy = py = my; seen = true; }
+      if (!seen) { rx = sx = mx; ry = sy = my; seen = true; }
       dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
       dot.style.opacity = ring.style.opacity = 1;
     }, { passive: true });
@@ -479,13 +474,6 @@ html.cc,html.cc *{cursor:none!important}
     });
     addEventListener('pointerup', () => { down = false; });
 
-
-    // Floating preview on the "What I do" rows
-    const PEEK = ['radial-gradient(circle at 30% 20%,#2aa39a,#0b3b3c 50%,#030607)', 'linear-gradient(120deg,#060303,#5a1a08 40%,#ff5a1f 75%,#ffc59a)', 'radial-gradient(circle at 70% 30%,#9d8cff,#2a1f5c 50%,#07060f)', 'linear-gradient(135deg,#c6f08a,#3d8f6a 50%,#0b2219)'];
-    document.querySelectorAll('#services .row').forEach((row, i) => {
-      row.addEventListener('pointerenter', () => { peek.firstElementChild.style.background = PEEK[i % PEEK.length]; peek.classList.add('on'); peekOn = true; });
-      row.addEventListener('pointerleave', () => { peek.classList.remove('on'); peekOn = false; });
-    });
 
     if (!calm) {
       // Magnetic buttons and links
@@ -508,7 +496,7 @@ html.cc,html.cc *{cursor:none!important}
       });
     }
 
-    // One animation loop: trailing ring, background spotlight, row preview, avatar parallax
+    // One animation loop: trailing ring, background spotlight, avatar parallax
     const loop = () => {
       const k = calm ? 1 : .2;
       rx += (mx - rx) * k; ry += (my - ry) * k;
@@ -520,11 +508,6 @@ html.cc,html.cc *{cursor:none!important}
         const ax = (sx / innerWidth - .5) * 16, ay = (sy / innerHeight - .5) * 12;
         if (avatar && seen) avatar.style.transform = `translate(${ax.toFixed(1)}px,${ay.toFixed(1)}px)`;
       }
-      if (peekOn || peek.classList.contains('on')) {
-        const pk = calm ? 1 : .16; const dx = mx - px;
-        px += dx * pk; py += (my - py) * pk;
-        peek.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${Math.max(-12, Math.min(12, dx * .08)).toFixed(2)}deg)`;
-      } else { px = mx; py = my; }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
