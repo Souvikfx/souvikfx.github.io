@@ -172,7 +172,7 @@ a{color:inherit;text-decoration:none}
 .mg h2 span{color:#8d8d97}
 .mg .sub2{text-align:center;color:var(--mute);margin:0 0 34px;font-size:15px}
 .mrow{overflow:hidden;padding:7px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
-.mtrack{display:flex;gap:16px;width:max-content;animation:mgl 55s linear infinite}
+.mtrack{display:flex;gap:16px;width:max-content;animation:mgl 69s linear infinite}
 .mrow+.mrow .mtrack{animation-direction:reverse;animation-duration:62s}
 .mrow:hover .mtrack{animation-play-state:paused}
 @keyframes mgl{to{transform:translateX(calc(-50% - 8px))}}
@@ -349,7 +349,7 @@ html.cc,html.cc *{cursor:none!important}
   document.getElementById('kit').innerHTML = kitH(false) + kitH(true);
 
   // Motion graphics clips (files in mg/); each row is drawn twice for a seamless loop
-  const MG1 = [['02_linechart_bitcoin', 'Line chart'], ['10_callouts_ebike', 'Product callouts'], ['07_profilecard_ui', 'UI animation'], ['17_alisa_anton', 'City skyline']];
+  const MG1 = [['13_anatomy_horse', 'Anatomy explainer'], ['02_linechart_bitcoin', 'Line chart'], ['10_callouts_ebike', 'Product callouts'], ['07_profilecard_ui', 'UI animation'], ['17_alisa_anton', 'City skyline']];
   const MG2 = [['12_flow_coffee', 'Process flow'], ['03_barchart_netflix', 'Bar chart'], ['15_regionmap_tuscany', 'Region map'], ['11_productmenu_plants', 'Product menu'], ['16_mapflight_balloons', 'Map flight'], ['06_cell_pollen', 'Science explainer']];
   const clip = h => ([f, n]) => `<div class="fr w"${h ? ' aria-hidden="true"' : ''}><video src="mg/${f}.mp4" poster="mg/${f}.jpg" muted loop playsinline autoplay preload="auto" aria-label="${n}"></video><span class="cap">${n}</span></div>`;
   const fill = (list, copies) => Array.from({ length: copies }, (_, i) => list.map(clip(i > 0)).join('')).join('');
