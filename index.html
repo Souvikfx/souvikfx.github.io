@@ -123,7 +123,7 @@ a{color:inherit;text-decoration:none}
 .rp h2{text-align:center;font-size:clamp(28px,4vw,40px);margin-bottom:26px}
 .tile:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .grid{display:grid;gap:18px;justify-content:center}
-.g-short{grid-template-columns:repeat(3,minmax(0,270px))}
+.g-short{grid-template-columns:repeat(4,minmax(0,1fr))}
 .g-long{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile{position:relative;display:block;border-radius:14px;overflow:hidden;background:#111113;aspect-ratio:16/9;cursor:pointer}
 .g-short .tile{aspect-ratio:9/16}
@@ -135,8 +135,10 @@ a{color:inherit;text-decoration:none}
 .tile:hover .pb{transform:scale(1.08);background:rgba(150,150,154,.55)}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:3;background:#000}
 .tile.playing .pb{display:none}
+.tile.soon{display:grid;place-items:center;cursor:default;color:#77777f;font:500 14px Inter,sans-serif}
+.tile.soon:hover::after{border-color:rgba(255,255,255,.12)}
 .note{margin-top:22px;color:var(--mute);font-size:13px;text-align:center}
-@media(max-width:760px){.grid{gap:12px}.g-short{grid-template-columns:repeat(2,minmax(0,1fr))}.g-short .tile:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}.g-long{grid-template-columns:minmax(0,1fr)}.tile .pb{width:46px;height:46px;margin:-23px 0 0 -23px}}
+@media(max-width:760px){.grid{gap:12px}.g-short{grid-template-columns:repeat(2,minmax(0,1fr))}.g-long{grid-template-columns:minmax(0,1fr)}.tile .pb{width:46px;height:46px;margin:-23px 0 0 -23px}}
 </style>
 <section class="sec rp" id="projects">
   <div class="wrap">
@@ -146,6 +148,7 @@ a{color:inherit;text-decoration:none}
     <div class="grid g-short">
       <div class="tile yt" role="button" tabindex="0" data-yt="rwMK61uTHOc" aria-label="Play AI economy"><img data-id="rwMK61uTHOc" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
       <div class="tile yt" role="button" tabindex="0" data-yt="w6Atxri1C84" aria-label="Play Short-form edit"><img data-id="w6Atxri1C84" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
+      <div class="tile soon">Coming soon</div>
       <div class="tile yt" role="button" tabindex="0" data-yt="9R1ct8K_YUg" aria-label="Play VM style"><img data-id="9R1ct8K_YUg" alt=""><span class="pb"><svg width="13" height="13" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5l6 3.5-6 3.5z" fill="currentColor"/></svg></span></div>
     </div>
     <h3 class="pg rv">Long-form</h3>
@@ -346,8 +349,8 @@ html.cc,html.cc *{cursor:none!important}
   if (PHOTO) for (const p of document.querySelectorAll('[data-photo]')) { p.textContent = ''; const im = new Image(); im.src = PHOTO; im.alt = 'Souvik Bose'; p.appendChild(im); }
 
   // Editing toolkit (icons live in the icons/ folder)
-  const TOOLS = [['aftereffects','After Effects'],['premiere','Premiere Pro'],['photoshop','Photoshop'],['illustrator','Illustrator'],['figma','Figma'],['canva','Canva'],['claude','Claude'],['chatgpt','ChatGPT'],['gemini','Gemini'],['higgsfield','Higgsfield'],['midjourney','Midjourney'],['kling','Kling AI']];
-  const kitH = h => TOOLS.map(([f, n]) => `<span class="kt"${h ? ' aria-hidden="true"' : ''}><img src="icons/${f}.png" alt="" width="54" height="54">${n}</span>`).join('');
+  const TOOLS = [['aftereffects','After Effects'],['premiere','Premiere Pro'],['photoshop','Photoshop'],['illustrator','Illustrator'],['figma','Figma'],['canva','Canva'],['claude','Claude'],['chatgpt','ChatGPT'],['gemini','Gemini'],['higgsfield','Higgsfield'],['midjourney','Midjourney'],['kling','Kling AI'],['elevenlabs.svg','ElevenLabs']];
+  const kitH = h => TOOLS.map(([f, n]) => `<span class="kt"${h ? ' aria-hidden="true"' : ''}><img src="icons/${f.includes('.') ? f : f + '.png'}" alt="" width="54" height="54">${n}</span>`).join('');
   document.getElementById('kit').innerHTML = kitH(false) + kitH(true);
 
   // Motion graphics clips (files in mg/); each row is drawn twice for a seamless loop
