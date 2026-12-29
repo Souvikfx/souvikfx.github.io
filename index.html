@@ -216,6 +216,18 @@ body footer{padding-bottom:110px}
 #modal .scr.vid .x{top:-58px;right:0}#modal .scr.vid .t{left:4px;bottom:-34px}
 #modal .scr.vid{width:min(1000px,100%,calc((100vh - 190px)*16/9))}
 #modal .scr.vid.v{width:min(430px,100%,calc((100vh - 190px)*9/16));aspect-ratio:9/16}
+/* motion graphics rows */
+body{overflow-x:clip}
+.mrow{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:9px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mtrack{display:flex;width:max-content;animation:mq 95s linear infinite}
+.mrow.rev .mtrack{animation-direction:reverse;animation-duration:110s}
+.mrow:hover .mtrack{animation-play-state:paused}
+.mcard{flex:none;width:clamp(260px,26vw,370px);margin-right:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:border-color .25s}
+.mcard:hover{border-color:var(--ink)}
+.mcard .thumb{aspect-ratio:16/9}
+.mcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none}.mrow{overflow-x:auto}}
+@media(max-width:1060px){nav ul{display:none}}
 /* nav: same look in light + dark */
 nav .pill{white-space:nowrap}
 #theme{width:112px;justify-content:center;gap:8px}
@@ -233,7 +245,7 @@ footer{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;
 <body>
 <div class="wrap">
 <nav><div class="bar"><a href="#top" class="logo">SOUVIK<span class="red">.</span></a>
-<ul class="mono"><li><a href="#short">Short-form</a></li><li><a href="#long">Long-form</a></li><li><a href="#services">Services</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#about">About</a></li></ul>
+<ul class="mono"><li><a href="#short">Short-form</a></li><li><a href="#long">Long-form</a></li><li><a href="#motion">Motion</a></li><li><a href="#services">Services</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#about">About</a></li></ul>
 <div class="navr"><button class="pill" id="theme" aria-label="Switch theme">◐ Dark</button><a href="#contact" class="pill dark">Hire me</a></div></div></nav>
 
 <header class="hero" id="top">
@@ -263,8 +275,14 @@ footer{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;
 <a class="card" href="#"><div class="thumb"><span class="num mono">08</span><span class="mini"></span><span class="dur mono">15:10</span></div><div class="meta"><div><h3>Educational explainer</h3><p class="mono">Animation · Callouts</p></div><span class="arrow">↗</span></div></a>
 </div></section>
 
+<section id="motion">
+<div class="head"><div><span class="idx mono red">[ 03 ]</span><h2 class="dot-font">Motion</h2></div><p class="sub">Animated charts, maps, product callouts and UI, built in After Effects.</p></div>
+<div class="mrow"><div class="mtrack" id="mg1"></div></div>
+<div class="mrow rev"><div class="mtrack" id="mg2"></div></div>
+</section>
+
 <section id="services">
-<div class="head"><div><span class="idx mono red">[ 03 ]</span><h2 class="dot-font">What I do</h2></div><p class="sub">You send the raw footage, and I send back a video ready to post.</p></div>
+<div class="head"><div><span class="idx mono red">[ 04 ]</span><h2 class="dot-font">What I do</h2></div><p class="sub">You send the raw footage, and I send back a video ready to post.</p></div>
 <div class="grid services">
 <div class="svc dark"><span class="n red">01</span><div><h3>Short-form editing</h3><p>Reels, Shorts and TikToks with hooks, captions, zooms and sound design.</p></div></div>
 <div class="svc"><span class="n">02</span><div><h3>YouTube editing</h3><p>Long-form videos with strong pacing, B-roll, graphics and retention edits.</p></div></div>
@@ -273,13 +291,13 @@ footer{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;
 </section>
 
 <section id="toolkit">
-<div class="head"><div><span class="idx mono red">[ 04 ]</span><h2 class="dot-font">Toolkit</h2></div><p class="sub">The software and AI tools I use every day. Tap a filter to sort them.</p></div>
+<div class="head"><div><span class="idx mono red">[ 05 ]</span><h2 class="dot-font">Toolkit</h2></div><p class="sub">The software and AI tools I use every day. Tap a filter to sort them.</p></div>
 <div class="tk-filter"><button class="pill on" data-f="all">All</button><button class="pill" data-f="edit">Editing</button><button class="pill" data-f="design">Design</button><button class="pill" data-f="gen">Generative</button><button class="pill" data-f="ai">AI</button></div>
 <div class="tk" id="tk"></div>
 </section>
 
 <section id="about">
-<div class="head"><div><span class="idx mono red">[ 05 ]</span><h2 class="dot-font">About</h2></div></div>
+<div class="head"><div><span class="idx mono red">[ 06 ]</span><h2 class="dot-font">About</h2></div></div>
 <div class="about">
 <div class="box"><span class="mono red">West Bengal, India</span>
 <p>I'm a video editor trained through the Aevy TV video editing cohort.</p>
@@ -293,7 +311,7 @@ footer{padding:40px 0;display:flex;justify-content:space-between;flex-wrap:wrap;
 </div></div></section>
 
 <section id="contact" style="padding-top:20px">
-<div class="cta"><span class="mono red">[ 06 ] · Contact</span>
+<div class="cta"><span class="mono red">[ 07 ] · Contact</span>
 <h2 class="dot-font" style="margin-top:18px">Got footage?<br>Let's edit.</h2>
 <p class="lead">Tell me about your channel or brand and I'll send you a free sample edit.</p>
 <div class="btns"><button class="pill dark" id="copy">Copy email</button><a class="pill" href="https://wa.me/919800684369" target="_blank" rel="noopener">WhatsApp ↗</a><a class="pill" href="#">Instagram ↗</a><a class="pill" href="https://www.youtube.com/@Bosezen" target="_blank" rel="noopener">YouTube ↗</a></div>
@@ -317,6 +335,12 @@ const ico=(t,cls)=>LOGOS[t[4]]?`<img class="${cls}" src="${LOGOS[t[4]]}" alt="${
 const cats={edit:"Editing",design:"Design",gen:"Generative",ai:"AI"};
 document.getElementById('tk').innerHTML=tools.map(t=>{const [i,n,c,l]=t;return `<div class="tool rv" data-c="${c}"><span class="lv">${[1,2,3,4,5].map(k=>`<i class="${k<=l?'f':''}"></i>`).join('')}</span>${ico(t,'lg')}<div><div class="nm">${n}</div><div class="cat mono">${cats[c]}</div></div></div>`}).join('');
 document.querySelectorAll('.tk-filter .pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tk-filter .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.tool').forEach(t=>t.classList.toggle('hide',b.dataset.f!=='all'&&t.dataset.c!==b.dataset.f))}));
+
+/* motion graphics: files in mg/, each row repeats for a seamless loop; a clip loads and plays only while on screen */
+const MG=[[['13_anatomy_horse','Horse anatomy','Callouts · Science'],['02_linechart_bitcoin','Bitcoin chart','Line chart · Data'],['10_callouts_ebike','E-bike features','Product · Callouts'],['07_profilecard_ui','Profile card','UI · Animation'],['17_alisa_anton','City skyline','Photo · Motion']],
+[['12_flow_coffee','Coffee process','Flow · Icons'],['03_barchart_netflix','Netflix growth','Bar chart · Data'],['15_regionmap_tuscany','Tuscany map','Map · Region'],['11_productmenu_plants','Plant shop','Product · Menu'],['16_mapflight_balloons','Balloon flight','3D map · Travel'],['06_cell_pollen','Pollen grain','Labels · Science']]];
+MG.forEach((row,r)=>{document.getElementById('mg'+(r+1)).innerHTML=[0,1,2,3].map(k=>row.map(([f,n,t])=>`<div class="mcard"${k?' aria-hidden="true"':''}><div class="thumb"><video src="mg/${f}.mp4" poster="mg/${f}.jpg" muted loop playsinline preload="none" aria-label="${n}"></video></div><div class="meta"><div><h3>${n}</h3><p class="mono">${t}</p></div></div></div>`).join('')).join('')});
+{const vo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const q=e.target.play();if(q)q.catch(()=>{})}else e.target.pause()}));document.querySelectorAll('.mrow video').forEach(v=>vo.observe(v))}
 
 /* hero tools strip */
 document.getElementById('track').innerHTML=[...tools,...tools].map(t=>`<span>${ico(t,'ml')}${t[1]}</span>`).join('');
@@ -424,7 +448,7 @@ function mStop(){if(!M.on)return;M.on=false;clearInterval(M.timer);M.master.gain
 function mSwitch(){M.step=0;M.q=[];M.next=M.ctx.currentTime+.05;mTrack()}
 
 /* ===== dock: the whole page is a timeline ===== */
-const SEC=[['top','Intro'],['short','Short-form'],['long','Long-form'],['services','Services'],['toolkit','Toolkit'],['about','About'],['contact','Contact']];
+const SEC=[['top','Intro'],['short','Short-form'],['long','Long-form'],['motion','Motion'],['services','Services'],['toolkit','Toolkit'],['about','About'],['contact','Contact']];
 const dk={clips:document.getElementById('dClips'),ph:document.getElementById('dPh'),tl:document.getElementById('dTl'),tc:document.getElementById('dTc'),play:document.getElementById('dPlay'),trk:document.getElementById('dTrk'),tip:document.getElementById('dTip'),eq:[...document.querySelectorAll('#dEq i')]};
 let speed=0,apos=0,lastSet=-1,tipT,secTops=[],curClip=-1,pulse=0,lt=performance.now(),scrub=false;
 const pp=n=>String(n).padStart(2,'0');
